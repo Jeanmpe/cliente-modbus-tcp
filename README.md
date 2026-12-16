@@ -13,7 +13,8 @@ del guion, y se ha probado contra el simulador del laboratorio.
 ```
 
 📄 **Informe de entrega:** [`informe/Informe_Practica1_ModbusTCP.pdf`](informe/Informe_Practica1_ModbusTCP.pdf)
-💾 **Menú interactivo para Windows (extra, opcional):** pestaña [Releases](../../releases/latest)
+📦 **Carpeta `practica1` lista para el corrector:** `practica1.zip` en [Releases](../../releases/latest) (solo `modbus_tcp.py` y `modbus_cli.py`)  
+💾 **Menú interactivo para Windows (extra, opcional):** `ModbusMenu.exe` en la misma release
 
 ## Qué se entrega
 

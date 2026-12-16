@@ -62,7 +62,7 @@
     <li>Como extra no pedido, un menú interactivo (<code>practica1/modbus_menu.py</code>) y su ejecutable de Windows en la sección <i>Releases</i>.</li>
     <li>El repositorio <b>no contiene</b> el guion ni el simulador, que son material de la asignatura, ni ejecutables dentro de git. Tampoco hay datos personales ni secretos: un <code>.gitignore</code> lo impide.</li>
   </ul>
-  <p><b>En la plataforma</b> se sube un único fichero, <code>Entrega_Practica1_ModbusTCP_PelayoGarcia.zip</code>, que contiene la carpeta <code>practica1/</code> solo con los dos ficheros pedidos y este informe en PDF.</p>
+  <p><b>Descarga directa:</b> en la release v1.0 del repositorio, <code>practica1.zip</code> contiene la carpeta <code>practica1/</code> solo con los dos ficheros pedidos, lista para el corrector:<br><a href="https://github.com/Jeanmpe/cliente-modbus-tcp/releases/tag/v1.0">https://github.com/Jeanmpe/cliente-modbus-tcp/releases/tag/v1.0</a></p>
 </div>
 
 <ol class="indice">
@@ -364,7 +364,7 @@ RX: 00 05 00 00 00 05 01 04 02 00 0A
   <thead><tr><th>Requisito</th><th>Dónde está</th><th>Comprobado en</th></tr></thead>
   <tbody>
     <tr><td>Individual, sin código de partida y sin bibliotecas Modbus</td><td>Solo <code>socket</code>, <code>struct</code>, <code>time</code>, <code>sys</code> (biblioteca) y <code>argparse</code>, <code>os</code>, <code>sys</code> (programa)</td><td><code>00_bibliotecas_y_ficheros.txt</code></td></tr>
-    <tr><td>Carpeta <code>practica1</code> con <code>modbus_tcp.py</code> (con <code>AUTOR</code>) y <code>modbus_cli.py</code></td><td>Repositorio y fichero de la plataforma</td><td>Consola: <code>AUTOR</code> → <code>'Jean Michael Pelayo Garcia'</code></td></tr>
+    <tr><td>Carpeta <code>practica1</code> con <code>modbus_tcp.py</code> (con <code>AUTOR</code>) y <code>modbus_cli.py</code></td><td>Repositorio y <code>practica1.zip</code> de la release</td><td>Consola: <code>AUTOR</code> → <code>'Jean Michael Pelayo Garcia'</code></td></tr>
     <tr><td>Cabecera MBAP y cliente (<code>conectar</code>, <code>cerrar</code>, <code>ejecutar</code>)</td><td><code>CabeceraMBAP</code>, <code>ClienteModbusTCP</code></td><td>4.1</td></tr>
     <tr><td>Lecturas 01, 02, 03 y 04 con sus clases y atajos</td><td><code>LeerCoils</code>, <code>LeerEntradasDiscretas</code>, <code>LeerHoldingRegisters</code>, <code>LeerInputRegisters</code> y sus atajos</td><td>4.1 y 4.2</td></tr>
     <tr><td>Escrituras 05 y 06 (ON no es 1; negativos en complemento a 2; comprobar el eco)</td><td><code>EscribirCoil</code>, <code>EscribirRegistro</code></td><td>4.1, 4.2 y 4.3 (−5 → <code>FF FB</code>)</td></tr>
