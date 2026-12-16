@@ -1,0 +1,31 @@
+# ── Material de la asignatura: no es mío, no se redistribuye ───
+Practica1_ModbusTCP.pdf
+simulador_modbus
+SimuladorModbus
+
+# ── Guía de estudio personal ───────────────────────────────────
+guia_practica_modbus_tcp.html
+
+# ── Ejecutables: se publican como «Release» en GitHub ──────────
+*.exe
+practica1/ejecutables/
+build/
+dist/
+*.spec
+
+# ── Ficheros que genera Python o el sistema ────────────────────
+__pycache__/
+*.pyc
+*.log
+.venv/
+Thumbs.db
+desktop.ini
+
+# ── Paquete para la plataforma (se genera aparte) ──────────────
+entrega_plataforma/
+*.zip
+
+# ── Por si acaso: secretos nunca ───────────────────────────────
+.env
+*.key
+*.pem

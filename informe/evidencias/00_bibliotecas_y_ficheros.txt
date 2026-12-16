@@ -1,0 +1,21 @@
+$ grep -nE "^(import|from) " practica1/modbus_tcp.py practica1/modbus_cli.py
+practica1/modbus_tcp.py:52:import socket
+practica1/modbus_tcp.py:53:import struct
+practica1/modbus_tcp.py:54:import sys
+practica1/modbus_tcp.py:55:import time
+practica1/modbus_cli.py:45:import argparse
+practica1/modbus_cli.py:46:import os
+practica1/modbus_cli.py:47:import sys
+practica1/modbus_cli.py:53:from modbus_tcp import (  # noqa: E402  (import tras ajustar sys.path)
+
+$ python3 -m py_compile practica1/modbus_tcp.py practica1/modbus_cli.py && echo compilan
+compilan
+
+$ wc -l practica1/modbus_tcp.py practica1/modbus_cli.py
+ 1076 practica1/modbus_tcp.py
+  333 practica1/modbus_cli.py
+ 1409 total
+
+$ sha256sum practica1/modbus_tcp.py practica1/modbus_cli.py
+d142c0ab97b6c9b2c1ae4f1a8955329e1c64bf950061ea0f25d83e564836f589  practica1/modbus_tcp.py
+b8b68ffeb0b2f113248c3eb727aa80ab120a228d1d02cf23b785690b12b3d4f3  practica1/modbus_cli.py

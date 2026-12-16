@@ -1,0 +1,6 @@
+(servidor de prueba en 127.0.0.1:5030 que contesta con el Transaction ID + 1; no es el simulador)
+$ python3 modbus_cli.py --puerto 5030 --traza leer-holding 0 1
+TX: 00 01 00 00 00 06 01 03 00 00 00 01
+RX: 00 02 00 00 00 05 01 03 02 00 07
+ERROR DE PROTOCOLO: Transaction ID 2 en la respuesta (se envio 1)
+[código de salida: 6]

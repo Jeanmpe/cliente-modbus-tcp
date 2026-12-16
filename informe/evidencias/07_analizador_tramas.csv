@@ -1,0 +1,183 @@
+﻿id;hora;rol;dir;extremo;tid;fc;resumen;estado;errores;rtt_ms;trama_hex;nota
+50;11:12:29.101;server;--;127.0.0.1:37921;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:37921
+51;11:12:29.102;server;RX;127.0.0.1:37921;1;1;Read Coils: dir 20, cantidad 10;ok;;;00 01 00 00 00 06 01 01 00 14 00 0A;
+52;11:12:29.102;server;TX;127.0.0.1:37921;1;1;Read Coils: 10 valores;ok;;;00 01 00 00 00 05 01 01 02 4D 03;Respuesta a #51
+53;11:12:29.102;server;RX;127.0.0.1:37921;2;2;Read Discrete Inputs: dir 0, cantidad 5;ok;;;00 02 00 00 00 06 01 02 00 00 00 05;
+54;11:12:29.103;server;TX;127.0.0.1:37921;2;2;Read Discrete Inputs: 5 valores;ok;;;00 02 00 00 00 04 01 02 01 13;Respuesta a #53
+55;11:12:29.103;server;RX;127.0.0.1:37921;3;3;Read Holding Registers: dir 107, cantidad 3;ok;;;00 03 00 00 00 06 01 03 00 6B 00 03;
+56;11:12:29.103;server;TX;127.0.0.1:37921;3;3;Read Holding Registers: 3 valores;ok;;;00 03 00 00 00 09 01 03 06 02 2B 00 00 00 64;Respuesta a #55
+57;11:12:29.104;server;RX;127.0.0.1:37921;4;4;Read Input Registers: dir 8, cantidad 1;ok;;;00 04 00 00 00 06 01 04 00 08 00 01;
+58;11:12:29.104;server;TX;127.0.0.1:37921;4;4;Read Input Registers: 1 valores;ok;;;00 04 00 00 00 05 01 04 02 00 0A;Respuesta a #57
+59;11:12:29.104;server;RX;127.0.0.1:37921;5;5;Write Single Coil: dir 172 ← ON;ok;;;00 05 00 00 00 06 01 05 00 AC FF 00;
+60;11:12:29.104;server;TX;127.0.0.1:37921;5;5;Write Single Coil: confirmado;ok;;;00 05 00 00 00 06 01 05 00 AC FF 00;Respuesta a #59
+61;11:12:29.105;server;RX;127.0.0.1:37921;6;6;Write Single Register: dir 1 ← 3;ok;;;00 06 00 00 00 06 01 06 00 01 00 03;
+62;11:12:29.105;server;TX;127.0.0.1:37921;6;6;Write Single Register: confirmado;ok;;;00 06 00 00 00 06 01 06 00 01 00 03;Respuesta a #61
+63;11:12:29.105;server;RX;127.0.0.1:37921;7;15;Write Multiple Coils: dir 19, cantidad 10;ok;;;00 07 00 00 00 09 01 0F 00 13 00 0A 02 CD 01;
+64;11:12:29.105;server;TX;127.0.0.1:37921;7;15;Write Multiple Coils: confirmado;ok;;;00 07 00 00 00 06 01 0F 00 13 00 0A;Respuesta a #63
+65;11:12:29.106;server;RX;127.0.0.1:37921;8;16;Write Multiple Registers: dir 1, cantidad 2;ok;;;00 08 00 00 00 0B 01 10 00 01 00 02 04 00 0A 01 02;
+66;11:12:29.106;server;TX;127.0.0.1:37921;8;16;Write Multiple Registers: confirmado;ok;;;00 08 00 00 00 06 01 10 00 01 00 02;Respuesta a #65
+67;11:12:29.106;server;RX;127.0.0.1:37921;9;3;Read Holding Registers: dir 1, cantidad 2;ok;;;00 09 00 00 00 06 01 03 00 01 00 02;
+68;11:12:29.107;server;TX;127.0.0.1:37921;9;3;Read Holding Registers: 2 valores;ok;;;00 09 00 00 00 07 01 03 04 00 0A 01 02;Respuesta a #67
+69;11:12:29.107;server;RX;127.0.0.1:37921;10;23;Read/Write: lee 3+6, escribe 14+3;ok;;;00 0A 00 00 00 11 01 17 00 03 00 06 00 0E 00 03 06 00 FF 00 FF 00 FF;
+70;11:12:29.107;server;TX;127.0.0.1:37921;10;23;Read/Write Multiple Registers: 6 valores;ok;;;00 0A 00 00 00 0F 01 17 0C 00 FE 0A CD 00 01 00 03 00 0D 00 FF;Respuesta a #69
+71;11:12:29.108;server;RX;127.0.0.1:37921;11;3;Read Holding Registers → excepción 0x02;error;[Starting Address] Se pide el rango 10000…10000, pero el mapa del servidor solo llega hasta 9999.;;00 0B 00 00 00 06 01 03 27 10 00 01;
+72;11:12:29.108;server;TX;127.0.0.1:37921;11;131;Excepción 0x02 ILLEGAL DATA ADDRESS;warn;[Exception Code] El servidor ha respondido con la excepción 0x02 (ILLEGAL DATA ADDRESS). La dirección (o dirección + cantidad) está fuera del mapa del servidor.;;00 0B 00 00 00 03 01 83 02;Respuesta a #71
+73;11:12:29.108;server;--;127.0.0.1:37921;;;;info;;;;Conexión con 127.0.0.1:37921 cerrada: el cliente cerró la conexión
+74;11:13:09.679;system;--;;;;;info;;;;Configuración del servidor actualizada
+75;11:13:09.785;server;--;127.0.0.1:38257;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38257
+76;11:13:09.786;server;RX;127.0.0.1:38257;1;1;Read Coils: dir 20, cantidad 10;ok;;;00 01 00 00 00 06 01 01 00 14 00 0A;
+77;11:13:09.786;server;TX;127.0.0.1:38257;1;1;Read Coils: 10 valores;ok;;;00 01 00 00 00 05 01 01 02 E6 02;Respuesta a #76
+78;11:13:09.787;server;--;127.0.0.1:38257;;;;info;;;;Conexión con 127.0.0.1:38257 cerrada: el cliente cerró la conexión
+79;11:13:09.880;server;--;127.0.0.1:38259;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38259
+80;11:13:09.881;server;RX;127.0.0.1:38259;1;2;Read Discrete Inputs: dir 0, cantidad 5;ok;;;00 01 00 00 00 06 01 02 00 00 00 05;
+81;11:13:09.881;server;TX;127.0.0.1:38259;1;2;Read Discrete Inputs: 5 valores;ok;;;00 01 00 00 00 04 01 02 01 13;Respuesta a #80
+82;11:13:09.881;server;--;127.0.0.1:38259;;;;info;;;;Conexión con 127.0.0.1:38259 cerrada: el cliente cerró la conexión
+83;11:13:09.975;server;--;127.0.0.1:38265;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38265
+84;11:13:09.975;server;RX;127.0.0.1:38265;1;3;Read Holding Registers: dir 107, cantidad 3;ok;;;00 01 00 00 00 06 01 03 00 6B 00 03;
+85;11:13:09.975;server;TX;127.0.0.1:38265;1;3;Read Holding Registers: 3 valores;ok;;;00 01 00 00 00 09 01 03 06 02 2B 00 00 00 64;Respuesta a #84
+86;11:13:09.977;server;--;127.0.0.1:38265;;;;info;;;;Conexión con 127.0.0.1:38265 cerrada: el cliente cerró la conexión
+87;11:13:10.072;server;--;127.0.0.1:38269;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38269
+88;11:13:10.072;server;RX;127.0.0.1:38269;1;4;Read Input Registers: dir 8, cantidad 1;ok;;;00 01 00 00 00 06 01 04 00 08 00 01;
+89;11:13:10.072;server;TX;127.0.0.1:38269;1;4;Read Input Registers: 1 valores;ok;;;00 01 00 00 00 05 01 04 02 00 0A;Respuesta a #88
+90;11:13:10.073;server;--;127.0.0.1:38269;;;;info;;;;Conexión con 127.0.0.1:38269 cerrada: el cliente cerró la conexión
+91;11:13:10.163;server;--;127.0.0.1:38283;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38283
+92;11:13:10.164;server;RX;127.0.0.1:38283;1;5;Write Single Coil: dir 172 ← ON;ok;;;00 01 00 00 00 06 01 05 00 AC FF 00;
+93;11:13:10.164;server;TX;127.0.0.1:38283;1;5;Write Single Coil: confirmado;ok;;;00 01 00 00 00 06 01 05 00 AC FF 00;Respuesta a #92
+94;11:13:10.164;server;--;127.0.0.1:38283;;;;info;;;;Conexión con 127.0.0.1:38283 cerrada: el cliente cerró la conexión
+95;11:13:10.256;server;--;127.0.0.1:38295;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38295
+96;11:13:10.256;server;RX;127.0.0.1:38295;1;6;Write Single Register: dir 1 ← 65531;ok;;;00 01 00 00 00 06 01 06 00 01 FF FB;
+97;11:13:10.256;server;TX;127.0.0.1:38295;1;6;Write Single Register: confirmado;ok;;;00 01 00 00 00 06 01 06 00 01 FF FB;Respuesta a #96
+98;11:13:10.257;server;--;127.0.0.1:38295;;;;info;;;;Conexión con 127.0.0.1:38295 cerrada: el cliente cerró la conexión
+99;11:13:10.344;server;--;127.0.0.1:38301;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38301
+100;11:13:10.344;server;RX;127.0.0.1:38301;1;3;Read Holding Registers: dir 1, cantidad 1;ok;;;00 01 00 00 00 06 01 03 00 01 00 01;
+101;11:13:10.344;server;TX;127.0.0.1:38301;1;3;Read Holding Registers: 1 valores;ok;;;00 01 00 00 00 05 01 03 02 FF FB;Respuesta a #100
+102;11:13:10.345;server;--;127.0.0.1:38301;;;;info;;;;Conexión con 127.0.0.1:38301 cerrada: el cliente cerró la conexión
+103;11:13:10.437;server;--;127.0.0.1:38309;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38309
+104;11:13:10.438;server;RX;127.0.0.1:38309;1;15;Write Multiple Coils: dir 19, cantidad 10;ok;;;00 01 00 00 00 09 01 0F 00 13 00 0A 02 CD 01;
+105;11:13:10.438;server;TX;127.0.0.1:38309;1;15;Write Multiple Coils: confirmado;ok;;;00 01 00 00 00 06 01 0F 00 13 00 0A;Respuesta a #104
+106;11:13:10.438;server;--;127.0.0.1:38309;;;;info;;;;Conexión con 127.0.0.1:38309 cerrada: el cliente cerró la conexión
+107;11:13:10.531;server;--;127.0.0.1:38321;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38321
+108;11:13:10.531;server;RX;127.0.0.1:38321;1;16;Write Multiple Registers: dir 1, cantidad 2;ok;;;00 01 00 00 00 0B 01 10 00 01 00 02 04 00 0A 01 02;
+109;11:13:10.532;server;TX;127.0.0.1:38321;1;16;Write Multiple Registers: confirmado;ok;;;00 01 00 00 00 06 01 10 00 01 00 02;Respuesta a #108
+110;11:13:10.532;server;--;127.0.0.1:38321;;;;info;;;;Conexión con 127.0.0.1:38321 cerrada: el cliente cerró la conexión
+111;11:13:10.622;server;--;127.0.0.1:38333;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38333
+112;11:13:10.623;server;RX;127.0.0.1:38333;1;23;Read/Write: lee 3+6, escribe 14+3;ok;;;00 01 00 00 00 11 01 17 00 03 00 06 00 0E 00 03 06 00 FF 00 FF 00 FF;
+113;11:13:10.623;server;TX;127.0.0.1:38333;1;23;Read/Write Multiple Registers: 6 valores;ok;;;00 01 00 00 00 0F 01 17 0C 00 FE 0A CD 00 01 00 03 00 0D 00 FF;Respuesta a #112
+114;11:13:10.624;server;--;127.0.0.1:38333;;;;info;;;;Conexión con 127.0.0.1:38333 cerrada: el cliente cerró la conexión
+115;11:13:10.891;server;--;127.0.0.1:38343;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38343
+116;11:13:10.891;server;RX;127.0.0.1:38343;1;1;Read Coils → excepción 0x02;error;[Starting Address] Se pide el rango 65535…65536, pero el mapa del servidor solo llega hasta 9999.;;00 01 00 00 00 06 01 01 FF FF 00 02;
+117;11:13:10.891;server;TX;127.0.0.1:38343;1;129;Excepción 0x02 ILLEGAL DATA ADDRESS;warn;[Exception Code] El servidor ha respondido con la excepción 0x02 (ILLEGAL DATA ADDRESS). La dirección (o dirección + cantidad) está fuera del mapa del servidor.;;00 01 00 00 00 03 01 81 02;Respuesta a #116
+118;11:13:10.892;server;--;127.0.0.1:38343;;;;info;;;;Conexión con 127.0.0.1:38343 cerrada: el cliente cerró la conexión
+119;11:13:10.982;server;--;127.0.0.1:38359;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38359
+120;11:13:10.982;server;RX;127.0.0.1:38359;1;3;Read Holding Registers → excepción 0x02;error;[Starting Address] Se pide el rango 9999…10000, pero el mapa del servidor solo llega hasta 9999.;;00 01 00 00 00 06 01 03 27 0F 00 02;
+121;11:13:10.982;server;TX;127.0.0.1:38359;1;131;Excepción 0x02 ILLEGAL DATA ADDRESS;warn;[Exception Code] El servidor ha respondido con la excepción 0x02 (ILLEGAL DATA ADDRESS). La dirección (o dirección + cantidad) está fuera del mapa del servidor.;;00 01 00 00 00 03 01 83 02;Respuesta a #120
+122;11:13:10.983;server;--;127.0.0.1:38359;;;;info;;;;Conexión con 127.0.0.1:38359 cerrada: el cliente cerró la conexión
+123;11:13:10.998;system;--;;;;;info;;;;Configuración del servidor actualizada
+124;11:13:11.083;server;--;127.0.0.1:37899;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:37899
+125;11:13:11.083;server;RX;127.0.0.1:37899;1;6;Write Single Register → excepción 0x01;error;[Function Code] La función 0x06 (Write Single Register) está deshabilitada en la configuración de este servidor.;;00 01 00 00 00 06 01 06 00 01 00 03;
+126;11:13:11.083;server;TX;127.0.0.1:37899;1;134;Excepción 0x01 ILLEGAL FUNCTION;warn;[Exception Code] El servidor ha respondido con la excepción 0x01 (ILLEGAL FUNCTION). El servidor no soporta o no permite ese código de función.;;00 01 00 00 00 03 01 86 01;Respuesta a #125
+127;11:13:11.084;server;--;127.0.0.1:37899;;;;info;;;;Conexión con 127.0.0.1:37899 cerrada: el cliente cerró la conexión
+128;11:13:11.110;system;--;;;;;info;;;;Configuración del servidor actualizada
+129;11:13:11.192;server;--;127.0.0.1:37907;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:37907
+130;11:13:11.192;server;RX;127.0.0.1:37907;1;6;Write Single Register: dir 1 ← 3;ok;;;00 01 00 00 00 06 01 06 00 01 00 03;
+131;11:13:11.192;server;TX;127.0.0.1:37907;1;6;Write Single Register: confirmado;ok;;;00 01 00 00 00 06 01 06 00 01 00 03;Respuesta a #130
+132;11:13:11.193;server;--;127.0.0.1:37907;;;;info;;;;Conexión con 127.0.0.1:37907 cerrada: el cliente cerró la conexión
+133;11:13:11.209;system;--;;;;;info;;;;Configuración del servidor actualizada
+134;11:13:11.294;server;--;127.0.0.1:37923;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:37923
+135;11:13:11.295;server;RX;127.0.0.1:37923;1;;Unit ID 2 no atendido;error;[Unit ID] Unit ID = 2, pero el servidor solo atiende al 1.;;00 01 00 00 00 06 02 03 00 00 00 01;
+136;11:13:11.295;server;--;127.0.0.1:37923;;;;error;;;;Trama #135 descartada: no se envía respuesta (el cliente verá un timeout)
+137;11:13:12.296;server;--;127.0.0.1:37923;;;;info;;;;Conexión con 127.0.0.1:37923 cerrada: el cliente cerró la conexión
+138;11:13:12.414;server;--;127.0.0.1:37935;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:37935
+139;11:13:12.415;server;RX;127.0.0.1:37935;1;3;Read Holding Registers: dir 0, cantidad 1;ok;;;00 01 00 00 00 06 01 03 00 00 00 01;
+140;11:13:12.415;server;TX;127.0.0.1:37935;1;3;Read Holding Registers: 1 valores;ok;;;00 01 00 00 00 05 01 03 02 00 00;Respuesta a #139
+141;11:13:12.415;server;--;127.0.0.1:37935;;;;info;;;;Conexión con 127.0.0.1:37935 cerrada: el cliente cerró la conexión
+142;11:13:12.432;system;--;;;;;info;;;;Configuración del servidor actualizada
+143;11:13:30.911;system;--;;;;;info;;;;Configuración del servidor actualizada
+144;11:13:30.998;server;--;127.0.0.1:38379;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:38379
+145;11:13:30.998;server;RX;127.0.0.1:38379;1;1;Read Coils: dir 20, cantidad 10;ok;;;00 01 00 00 00 06 01 01 00 14 00 0A;
+146;11:13:30.998;server;TX;127.0.0.1:38379;1;1;Read Coils: 10 valores;ok;;;00 01 00 00 00 05 01 01 02 4D 03;Respuesta a #145
+147;11:13:30.999;server;--;127.0.0.1:38379;;;;info;;;;Conexión con 127.0.0.1:38379 cerrada: el cliente cerró la conexión
+148;11:13:31.081;server;--;127.0.0.1:41553;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41553
+149;11:13:31.081;server;RX;127.0.0.1:41553;1;2;Read Discrete Inputs: dir 0, cantidad 5;ok;;;00 01 00 00 00 06 01 02 00 00 00 05;
+150;11:13:31.082;server;TX;127.0.0.1:41553;1;2;Read Discrete Inputs: 5 valores;ok;;;00 01 00 00 00 04 01 02 01 13;Respuesta a #149
+151;11:13:31.082;server;--;127.0.0.1:41553;;;;info;;;;Conexión con 127.0.0.1:41553 cerrada: el cliente cerró la conexión
+152;11:13:31.167;server;--;127.0.0.1:41561;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41561
+153;11:13:31.168;server;RX;127.0.0.1:41561;1;3;Read Holding Registers: dir 107, cantidad 3;ok;;;00 01 00 00 00 06 01 03 00 6B 00 03;
+154;11:13:31.168;server;TX;127.0.0.1:41561;1;3;Read Holding Registers: 3 valores;ok;;;00 01 00 00 00 09 01 03 06 02 2B 00 00 00 64;Respuesta a #153
+155;11:13:31.169;server;--;127.0.0.1:41561;;;;info;;;;Conexión con 127.0.0.1:41561 cerrada: el cliente cerró la conexión
+156;11:13:31.270;server;--;127.0.0.1:41569;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41569
+157;11:13:31.271;server;RX;127.0.0.1:41569;1;4;Read Input Registers: dir 8, cantidad 1;ok;;;00 01 00 00 00 06 01 04 00 08 00 01;
+158;11:13:31.271;server;TX;127.0.0.1:41569;1;4;Read Input Registers: 1 valores;ok;;;00 01 00 00 00 05 01 04 02 00 0A;Respuesta a #157
+159;11:13:31.271;server;--;127.0.0.1:41569;;;;info;;;;Conexión con 127.0.0.1:41569 cerrada: el cliente cerró la conexión
+160;11:13:31.356;server;--;127.0.0.1:41585;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41585
+161;11:13:31.356;server;RX;127.0.0.1:41585;1;5;Write Single Coil: dir 172 ← ON;ok;;;00 01 00 00 00 06 01 05 00 AC FF 00;
+162;11:13:31.357;server;TX;127.0.0.1:41585;1;5;Write Single Coil: confirmado;ok;;;00 01 00 00 00 06 01 05 00 AC FF 00;Respuesta a #161
+163;11:13:31.357;server;--;127.0.0.1:41585;;;;info;;;;Conexión con 127.0.0.1:41585 cerrada: el cliente cerró la conexión
+164;11:13:31.448;server;--;127.0.0.1:41595;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41595
+165;11:13:31.448;server;RX;127.0.0.1:41595;1;6;Write Single Register: dir 1 ← 65531;ok;;;00 01 00 00 00 06 01 06 00 01 FF FB;
+166;11:13:31.448;server;TX;127.0.0.1:41595;1;6;Write Single Register: confirmado;ok;;;00 01 00 00 00 06 01 06 00 01 FF FB;Respuesta a #165
+167;11:13:31.448;server;--;127.0.0.1:41595;;;;info;;;;Conexión con 127.0.0.1:41595 cerrada: el cliente cerró la conexión
+168;11:13:31.539;server;--;127.0.0.1:41603;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41603
+169;11:13:31.539;server;RX;127.0.0.1:41603;1;3;Read Holding Registers: dir 1, cantidad 1;ok;;;00 01 00 00 00 06 01 03 00 01 00 01;
+170;11:13:31.539;server;TX;127.0.0.1:41603;1;3;Read Holding Registers: 1 valores;ok;;;00 01 00 00 00 05 01 03 02 FF FB;Respuesta a #169
+171;11:13:31.540;server;--;127.0.0.1:41603;;;;info;;;;Conexión con 127.0.0.1:41603 cerrada: el cliente cerró la conexión
+172;11:13:31.656;server;--;127.0.0.1:41605;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41605
+173;11:13:31.657;server;RX;127.0.0.1:41605;1;15;Write Multiple Coils: dir 19, cantidad 10;ok;;;00 01 00 00 00 09 01 0F 00 13 00 0A 02 CD 01;
+174;11:13:31.658;server;TX;127.0.0.1:41605;1;15;Write Multiple Coils: confirmado;ok;;;00 01 00 00 00 06 01 0F 00 13 00 0A;Respuesta a #173
+175;11:13:31.660;server;--;127.0.0.1:41605;;;;info;;;;Conexión con 127.0.0.1:41605 cerrada: el cliente cerró la conexión
+176;11:13:31.854;server;--;127.0.0.1:41609;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41609
+177;11:13:31.854;server;RX;127.0.0.1:41609;1;16;Write Multiple Registers: dir 1, cantidad 2;ok;;;00 01 00 00 00 0B 01 10 00 01 00 02 04 00 0A 01 02;
+178;11:13:31.855;server;TX;127.0.0.1:41609;1;16;Write Multiple Registers: confirmado;ok;;;00 01 00 00 00 06 01 10 00 01 00 02;Respuesta a #177
+179;11:13:31.855;server;--;127.0.0.1:41609;;;;info;;;;Conexión con 127.0.0.1:41609 cerrada: el cliente cerró la conexión
+180;11:13:31.961;server;--;127.0.0.1:41625;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41625
+181;11:13:31.962;server;RX;127.0.0.1:41625;1;23;Read/Write: lee 3+6, escribe 14+3;ok;;;00 01 00 00 00 11 01 17 00 03 00 06 00 0E 00 03 06 00 FF 00 FF 00 FF;
+182;11:13:31.962;server;TX;127.0.0.1:41625;1;23;Read/Write Multiple Registers: 6 valores;ok;;;00 01 00 00 00 0F 01 17 0C 00 FE 0A CD 00 01 00 03 00 0D 00 FF;Respuesta a #181
+183;11:13:31.963;server;--;127.0.0.1:41625;;;;info;;;;Conexión con 127.0.0.1:41625 cerrada: el cliente cerró la conexión
+184;11:13:32.404;server;--;127.0.0.1:41635;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41635
+185;11:13:32.404;server;RX;127.0.0.1:41635;1;3;Read Holding Registers → excepción 0x02;error;[Starting Address] Se pide el rango 9999…10000, pero el mapa del servidor solo llega hasta 9999.;;00 01 00 00 00 06 01 03 27 0F 00 02;
+186;11:13:32.404;server;TX;127.0.0.1:41635;1;131;Excepción 0x02 ILLEGAL DATA ADDRESS;warn;[Exception Code] El servidor ha respondido con la excepción 0x02 (ILLEGAL DATA ADDRESS). La dirección (o dirección + cantidad) está fuera del mapa del servidor.;;00 01 00 00 00 03 01 83 02;Respuesta a #185
+187;11:13:32.405;server;--;127.0.0.1:41635;;;;info;;;;Conexión con 127.0.0.1:41635 cerrada: el cliente cerró la conexión
+188;11:13:32.421;system;--;;;;;info;;;;Configuración del servidor actualizada
+189;11:13:32.507;server;--;127.0.0.1:41637;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41637
+190;11:13:32.507;server;RX;127.0.0.1:41637;1;6;Write Single Register → excepción 0x01;error;[Function Code] La función 0x06 (Write Single Register) está deshabilitada en la configuración de este servidor.;;00 01 00 00 00 06 01 06 00 01 00 03;
+191;11:13:32.508;server;TX;127.0.0.1:41637;1;134;Excepción 0x01 ILLEGAL FUNCTION;warn;[Exception Code] El servidor ha respondido con la excepción 0x01 (ILLEGAL FUNCTION). El servidor no soporta o no permite ese código de función.;;00 01 00 00 00 03 01 86 01;Respuesta a #190
+192;11:13:32.508;server;--;127.0.0.1:41637;;;;info;;;;Conexión con 127.0.0.1:41637 cerrada: el cliente cerró la conexión
+193;11:13:32.525;system;--;;;;;info;;;;Configuración del servidor actualizada
+194;11:13:32.612;server;--;127.0.0.1:41647;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41647
+195;11:13:32.612;server;RX;127.0.0.1:41647;1;6;Write Single Register: dir 1 ← 3;ok;;;00 01 00 00 00 06 01 06 00 01 00 03;
+196;11:13:32.613;server;TX;127.0.0.1:41647;1;6;Write Single Register: confirmado;ok;;;00 01 00 00 00 06 01 06 00 01 00 03;Respuesta a #195
+197;11:13:32.613;server;--;127.0.0.1:41647;;;;info;;;;Conexión con 127.0.0.1:41647 cerrada: el cliente cerró la conexión
+198;11:13:32.629;system;--;;;;;info;;;;Configuración del servidor actualizada
+199;11:13:32.714;server;--;127.0.0.1:41651;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41651
+200;11:13:32.715;server;RX;127.0.0.1:41651;1;;Unit ID 2 no atendido;error;[Unit ID] Unit ID = 2, pero el servidor solo atiende al 1.;;00 01 00 00 00 06 02 03 00 00 00 01;
+201;11:13:32.715;server;--;127.0.0.1:41651;;;;error;;;;Trama #200 descartada: no se envía respuesta (el cliente verá un timeout)
+202;11:13:33.716;server;--;127.0.0.1:41651;;;;info;;;;Conexión con 127.0.0.1:41651 cerrada: el cliente cerró la conexión
+203;11:13:33.803;server;--;127.0.0.1:41653;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:41653
+204;11:13:33.803;server;RX;127.0.0.1:41653;1;3;Read Holding Registers: dir 0, cantidad 1;ok;;;00 01 00 00 00 06 01 03 00 00 00 01;
+205;11:13:33.803;server;TX;127.0.0.1:41653;1;3;Read Holding Registers: 1 valores;ok;;;00 01 00 00 00 05 01 03 02 00 00;Respuesta a #204
+206;11:13:33.803;server;--;127.0.0.1:41653;;;;info;;;;Conexión con 127.0.0.1:41653 cerrada: el cliente cerró la conexión
+207;11:13:33.819;system;--;;;;;info;;;;Configuración del servidor actualizada
+208;11:13:43.966;server;--;127.0.0.1:39553;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:39553
+209;11:13:43.975;server;RX;127.0.0.1:39553;1;3;Read Holding Registers: dir 107, cantidad 3;ok;;;00 01 00 00 00 06 01 03 00 6B 00 03;
+210;11:13:43.975;server;TX;127.0.0.1:39553;1;3;Read Holding Registers: 3 valores;ok;;;00 01 00 00 00 09 01 03 06 02 2B 00 00 00 64;Respuesta a #209
+211;11:13:43.984;server;RX;127.0.0.1:39553;2;6;Write Single Register: dir 1 ← 65531;ok;;;00 02 00 00 00 06 01 06 00 01 FF FB;
+212;11:13:43.985;server;TX;127.0.0.1:39553;2;6;Write Single Register: confirmado;ok;;;00 02 00 00 00 06 01 06 00 01 FF FB;Respuesta a #211
+213;11:13:43.993;server;RX;127.0.0.1:39553;3;3;Read Holding Registers: dir 1, cantidad 1;ok;;;00 03 00 00 00 06 01 03 00 01 00 01;
+214;11:13:43.994;server;TX;127.0.0.1:39553;3;3;Read Holding Registers: 1 valores;ok;;;00 03 00 00 00 05 01 03 02 FF FB;Respuesta a #213
+215;11:13:44.005;server;RX;127.0.0.1:39553;4;3;Read Holding Registers → excepción 0x02;error;[Starting Address] Se pide el rango 9999…10000, pero el mapa del servidor solo llega hasta 9999.;;00 04 00 00 00 06 01 03 27 0F 00 02;
+216;11:13:44.005;server;TX;127.0.0.1:39553;4;131;Excepción 0x02 ILLEGAL DATA ADDRESS;warn;[Exception Code] El servidor ha respondido con la excepción 0x02 (ILLEGAL DATA ADDRESS). La dirección (o dirección + cantidad) está fuera del mapa del servidor.;;00 04 00 00 00 03 01 83 02;Respuesta a #215
+217;11:13:44.163;server;RX;127.0.0.1:39553;5;4;Read Input Registers: dir 8, cantidad 1;ok;;;00 05 00 00 00 06 01 04 00 08 00 01;
+218;11:13:44.163;server;TX;127.0.0.1:39553;5;4;Read Input Registers: 1 valores;ok;;;00 05 00 00 00 05 01 04 02 00 0A;Respuesta a #217
+219;11:13:44.167;server;--;127.0.0.1:39553;;;;info;;;;Conexión con 127.0.0.1:39553 cerrada: el cliente cerró la conexión
+220;11:13:51.616;server;--;127.0.0.1:37921;;;;info;;;;Conexión TCP aceptada desde 127.0.0.1:37921
+221;11:13:51.616;server;RX;127.0.0.1:37921;1;3;Read Holding Registers: dir 107, cantidad 3;ok;;;00 01 00 00 00 06 01 03 00 6B 00 03;
+222;11:13:51.616;server;TX;127.0.0.1:37921;1;3;Read Holding Registers: 3 valores;ok;;;00 01 00 00 00 09 01 03 06 02 2B 00 00 00 64;Respuesta a #221
+223;11:13:51.617;server;RX;127.0.0.1:37921;2;6;Write Single Register: dir 1 ← 65531;ok;;;00 02 00 00 00 06 01 06 00 01 FF FB;
+224;11:13:51.617;server;TX;127.0.0.1:37921;2;6;Write Single Register: confirmado;ok;;;00 02 00 00 00 06 01 06 00 01 FF FB;Respuesta a #223
+225;11:13:51.618;server;RX;127.0.0.1:37921;3;3;Read Holding Registers: dir 1, cantidad 1;ok;;;00 03 00 00 00 06 01 03 00 01 00 01;
+226;11:13:51.618;server;TX;127.0.0.1:37921;3;3;Read Holding Registers: 1 valores;ok;;;00 03 00 00 00 05 01 03 02 FF FB;Respuesta a #225
+227;11:13:51.619;server;RX;127.0.0.1:37921;4;3;Read Holding Registers → excepción 0x02;error;[Starting Address] Se pide el rango 9999…10000, pero el mapa del servidor solo llega hasta 9999.;;00 04 00 00 00 06 01 03 27 0F 00 02;
+228;11:13:51.619;server;TX;127.0.0.1:37921;4;131;Excepción 0x02 ILLEGAL DATA ADDRESS;warn;[Exception Code] El servidor ha respondido con la excepción 0x02 (ILLEGAL DATA ADDRESS). La dirección (o dirección + cantidad) está fuera del mapa del servidor.;;00 04 00 00 00 03 01 83 02;Respuesta a #227
+229;11:13:51.706;server;RX;127.0.0.1:37921;5;4;Read Input Registers: dir 8, cantidad 1;ok;;;00 05 00 00 00 06 01 04 00 08 00 01;
+230;11:13:51.706;server;TX;127.0.0.1:37921;5;4;Read Input Registers: 1 valores;ok;;;00 05 00 00 00 05 01 04 02 00 0A;Respuesta a #229
+231;11:13:51.707;server;--;127.0.0.1:37921;;;;info;;;;Conexión con 127.0.0.1:37921 cerrada: el cliente cerró la conexión

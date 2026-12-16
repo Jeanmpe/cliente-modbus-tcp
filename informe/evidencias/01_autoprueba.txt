@@ -1,0 +1,17 @@
+$ python3 --version
+Python 3.14.4
+
+$ python3 pruebas/autoprueba.py
+OK  Read Coils
+OK  Read Discrete Inputs
+OK  Read Holding Registers
+OK  Read Input Registers
+OK  Write Single Coil
+OK  Write Single Register
+OK  Write Multiple Coils
+OK  Write Multiple Registers
+OK  Read/Write Multiple Registers
+OK  Read Holding Registers
+OK  Read Coils -> [True, False, True, True, False, False, True, False, True, True]
+OK  Read Holding Registers -> [555, 0, 100]
+OK  Write Multiple Registers -> (1, 2)

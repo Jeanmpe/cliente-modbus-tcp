@@ -1,0 +1,72 @@
+$ python3 pruebas/secuencia_guion.py 127.0.0.1 5020
+Biblioteca de Jean Michael Pelayo Garcia · simulador en 127.0.0.1:5020
+
+FC01 leer 10 coils desde la 20
+  TX: 00 01 00 00 00 06 01 01 00 14 00 0A
+  RX: 00 01 00 00 00 05 01 01 02 4D 03
+  resultado: [True, False, True, True, False, False, True, False, True, True]
+  OK: TX y RX idénticas a las del guion
+
+FC02 leer 5 entradas desde la 0
+  TX: 00 02 00 00 00 06 01 02 00 00 00 05
+  RX: 00 02 00 00 00 04 01 02 01 13
+  resultado: [True, True, False, False, True]
+  OK: TX y RX idénticas a las del guion
+
+FC03 leer 3 holding desde el 107
+  TX: 00 03 00 00 00 06 01 03 00 6B 00 03
+  RX: 00 03 00 00 00 09 01 03 06 02 2B 00 00 00 64
+  resultado: [555, 0, 100]
+  OK: TX y RX idénticas a las del guion
+
+FC04 leer 1 input register desde el 8
+  TX: 00 04 00 00 00 06 01 04 00 08 00 01
+  RX: 00 04 00 00 00 05 01 04 02 00 0A
+  resultado: [10]
+  OK: TX y RX idénticas a las del guion
+
+FC05 coil 172 a ON
+  TX: 00 05 00 00 00 06 01 05 00 AC FF 00
+  RX: 00 05 00 00 00 06 01 05 00 AC FF 00
+  resultado: (172, 65280)
+  OK: TX y RX idénticas a las del guion
+
+FC06 registro 1 = 3
+  TX: 00 06 00 00 00 06 01 06 00 01 00 03
+  RX: 00 06 00 00 00 06 01 06 00 01 00 03
+  resultado: (1, 3)
+  OK: TX y RX idénticas a las del guion
+
+FC0F 10 coils desde la 19
+  TX: 00 07 00 00 00 09 01 0F 00 13 00 0A 02 CD 01
+  RX: 00 07 00 00 00 06 01 0F 00 13 00 0A
+  resultado: (19, 10)
+  OK: TX y RX idénticas a las del guion
+
+FC10 registros 1 y 2 = 0x000A, 0x0102
+  TX: 00 08 00 00 00 0B 01 10 00 01 00 02 04 00 0A 01 02
+  RX: 00 08 00 00 00 06 01 10 00 01 00 02
+  resultado: (1, 2)
+  OK: TX y RX idénticas a las del guion
+
+(comprobación) FC03 leer los registros 1 y 2
+  TX: 00 09 00 00 00 06 01 03 00 01 00 02
+  RX: 00 09 00 00 00 07 01 03 04 00 0A 01 02
+  resultado: [10, 258]
+
+FC17 escribir 14..16 = 0xFF y leer 3..8
+  TX: 00 0A 00 00 00 11 01 17 00 03 00 06 00 0E 00 03 06 00 FF 00 FF 00 FF
+  RX: 00 0A 00 00 00 0F 01 17 0C 00 FE 0A CD 00 01 00 03 00 0D 00 FF
+  resultado: [254, 2765, 1, 3, 13, 255]
+  OK: TX y RX idénticas a las del guion
+
+Excepción: leer el registro 10000
+  TX: 00 0B 00 00 00 06 01 03 27 10 00 01
+  RX: 00 0B 00 00 00 03 01 83 02
+  resultado: ExcepcionModbus: EXCEPCION 0x02 ILLEGAL DATA ADDRESS (funcion 0x03)
+  OK: TX y RX idénticas a las del guion
+
+Cliente tras la excepción: ClienteModbusTCP(127.0.0.1:5020, unidad=1, conectado)
+
+10 de 10 ejemplos del guion idénticos byte a byte
+[código de salida: 0]

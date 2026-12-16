@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cliente Modbus TCP escrito a mano · Informe de entrega</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.45; color: #1d232b; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4pt; color: #0f3d5e; }
+  h2 { font-size: 14pt; color: #0f3d5e; border-bottom: 2px solid #0f3d5e; padding-bottom: 2pt; margin: 18pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #174f78; margin: 12pt 0 5pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: #eef2f6; padding: 0 2pt; border-radius: 2pt; }
+  pre { font-family: Consolas, monospace; font-size: 8.4pt; background: #f4f6f8; border: 1px solid #d5dce3; border-radius: 4pt; padding: 6pt 8pt; white-space: pre-wrap; margin: 0 0 8pt; break-inside: avoid; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 9pt; font-size: 9pt; break-inside: auto; }
+  th, td { border: 1px solid #c9d2dc; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #e3ebf3; color: #0f3d5e; }
+  tr { break-inside: avoid; }
+  .portada { border-bottom: 3px solid #0f3d5e; padding-bottom: 8pt; margin-bottom: 10pt; }
+  .sub { font-size: 11.5pt; color: #45556a; margin: 0; }
+  .datos { margin-top: 8pt; font-size: 10pt; }
+  .datos td { border: none; padding: 1pt 10pt 1pt 0; }
+  .aviso { border: 2px solid #1b7f5a; background: #eaf7f1; border-radius: 6pt; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .aviso b.t { color: #1b7f5a; font-size: 11pt; display: block; margin-bottom: 3pt; }
+  .enlace { font-size: 12.5pt; font-weight: 600; color: #0f5fa6; word-break: break-all; }
+  .nota { border-left: 4px solid #2f7dbf; background: #f1f6fb; padding: 5pt 9pt; margin: 6pt 0 9pt; break-inside: avoid; }
+  .ok { color: #1b7f5a; font-weight: 700; }
+  .mono { font-family: Consolas, monospace; font-size: 8.4pt; word-break: break-all; }
+  .hex { font-family: Consolas, monospace; font-size: 7.9pt; word-break: normal; }
+  figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #c9d2dc; }
+  figcaption { font-size: 8.8pt; color: #45556a; margin-top: 3pt; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .salto { break-before: page; }
+  .indice { columns: 2; font-size: 9.6pt; margin-bottom: 4pt; }
+  .indice li { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <h1>Cliente Modbus TCP escrito a mano</h1>
+  <p class="sub">Práctica 1 · Redes de Comunicación Industriales · MUAECI</p>
+  <table class="datos">
+    <tr><td><b>Autor</b></td><td>Jean Michael Pelayo García</td></tr>
+    <tr><td><b>Nivel implementado</b></td><td>Básico y avanzado: funciones 01, 02, 03, 04, 05, 06, 0F, 10 y 17, errores y <code>modbus_cli.py</code></td></tr>
+    <tr><td><b>Lenguaje</b></td><td>Python 3, solo biblioteca estándar (<code>socket</code>, <code>struct</code>, <code>time</code>, <code>sys</code>, <code>argparse</code>, <code>os</code>)</td></tr>
+  </table>
+</div>
+
+<div class="aviso">
+  <b class="t">Material completo en GitHub</b>
+  <p>El código, las pruebas y todas las evidencias están en un repositorio público. Este documento resume la solución y los resultados:</p>
+  <p class="enlace"><a href="https://github.com/Jeanmpe/cliente-modbus-tcp" style="color:inherit">https://github.com/Jeanmpe/cliente-modbus-tcp</a></p>
+  <ul>
+    <li><b>Entregable del guion:</b> la carpeta <code>practica1/</code> con <code>modbus_tcp.py</code> (con la variable <code>AUTOR</code>) y <code>modbus_cli.py</code>. Son los dos ficheros que debe usar el corrector automático.</li>
+    <li><b>Pruebas</b> en <code>pruebas/</code> y <b>evidencias</b> de cada prueba (salidas de terminal, capturas y registro del analizador de tramas) en <code>informe/evidencias/</code>.</li>
+    <li>Como extra no pedido, un menú interactivo (<code>practica1/modbus_menu.py</code>) y su ejecutable de Windows en la sección <i>Releases</i>.</li>
+    <li>El repositorio <b>no contiene</b> el guion ni el simulador, que son material de la asignatura, ni ejecutables dentro de git. Tampoco hay datos personales ni secretos: un <code>.gitignore</code> lo impide.</li>
+  </ul>
+  <p><b>En la plataforma</b> se sube un único fichero, <code>Entrega_Practica1_ModbusTCP_PelayoGarcia.zip</code>, que contiene la carpeta <code>practica1/</code> solo con los dos ficheros pedidos y este informe en PDF.</p>
+</div>
+
+<ol class="indice">
+  <li>Resumen de la solución</li>
+  <li>Diseño de la biblioteca <code>modbus_tcp.py</code></li>
+  <li>Programa <code>modbus_cli.py</code></li>
+  <li>Pruebas contra el simulador</li>
+  <li>Cumplimiento del guion</li>
+  <li>Herramientas utilizadas</li>
+</ol>
+
+<h2>1. Resumen de la solución</h2>
+<p>Se ha escrito desde cero un cliente Modbus TCP que monta cada trama byte a byte: una <b>cabecera MBAP</b> de 7 bytes seguida de la <b>PDU</b> (código de función y datos). No se usa ninguna biblioteca Modbus: la conversión a bytes se hace con <code>struct</code> en big-endian y la comunicación con <code>socket</code>. El trabajo se reparte en dos ficheros:</p>
+<ul>
+  <li><b><code>modbus_tcp.py</code></b> es la biblioteca. Contiene una clase por función, el cliente TCP y las excepciones. Se puede usar desde la consola de Python o desde otro programa.</li>
+  <li><b><code>modbus_cli.py</code></b> es el programa de línea de órdenes del nivel avanzado. Traduce los argumentos en una petición de la biblioteca e imprime el resultado con el formato y el código de salida exactos del guion.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 900 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#45556a"/></marker></defs>
+  <rect x="10" y="40" width="200" height="110" rx="8" fill="#fff4e0" stroke="#c98a1b"/>
+  <text x="110" y="64" text-anchor="middle" font-size="13" font-weight="700">modbus_cli.py</text>
+  <text x="110" y="84" text-anchor="middle" font-size="11">argumentos → petición</text>
+  <text x="110" y="100" text-anchor="middle" font-size="11">resultado → salida exacta</text>
+  <text x="110" y="116" text-anchor="middle" font-size="11">error → código 2 a 6</text>
+  <text x="110" y="138" text-anchor="middle" font-size="10" fill="#555">o la consola de Python</text>
+  <line x1="212" y1="95" x2="266" y2="95" stroke="#45556a" stroke-width="2" marker-end="url(#f)"/>
+  <text x="239" y="87" text-anchor="middle" font-size="10">usa</text>
+  <rect x="270" y="20" width="270" height="150" rx="8" fill="#e8f1fb" stroke="#2f7dbf"/>
+  <text x="405" y="44" text-anchor="middle" font-size="13" font-weight="700">modbus_tcp.py (biblioteca)</text>
+  <text x="405" y="66" text-anchor="middle" font-size="11">Petición: pdu() · parsear_respuesta()</text>
+  <text x="405" y="84" text-anchor="middle" font-size="11">CabeceraMBAP: &gt;HHHB (7 bytes)</text>
+  <text x="405" y="102" text-anchor="middle" font-size="11">ClienteModbusTCP: socket, Transaction ID,</text>
+  <text x="405" y="118" text-anchor="middle" font-size="11">recepción exacta, validación, errores</text>
+  <text x="405" y="140" text-anchor="middle" font-size="10" fill="#555">solo biblioteca estándar de Python</text>
+  <text x="405" y="156" text-anchor="middle" font-size="10" fill="#555">AUTOR = "Jean Michael Pelayo Garcia"</text>
+  <line x1="542" y1="80" x2="676" y2="80" stroke="#1b7f5a" stroke-width="3" marker-end="url(#f)"/>
+  <text x="609" y="72" text-anchor="middle" font-size="10" fill="#1b7f5a" font-weight="700">TX: MBAP + PDU</text>
+  <line x1="676" y1="112" x2="542" y2="112" stroke="#174f78" stroke-width="3" marker-end="url(#f)"/>
+  <text x="609" y="130" text-anchor="middle" font-size="10" fill="#174f78" font-weight="700">RX: respuesta o excepción</text>
+  <rect x="680" y="30" width="210" height="130" rx="8" fill="#f0f0f0" stroke="#888"/>
+  <text x="785" y="54" text-anchor="middle" font-size="13" font-weight="700">Simulador Modbus</text>
+  <text x="785" y="74" text-anchor="middle" font-size="11">servidor 127.0.0.1:5020</text>
+  <text x="785" y="92" text-anchor="middle" font-size="11">4 tablas de 10 000 posiciones</text>
+  <text x="785" y="110" text-anchor="middle" font-size="11">analizador de tramas</text>
+  <text x="785" y="128" text-anchor="middle" font-size="11">Ubuntu en WSL2</text>
+  <text x="450" y="192" text-anchor="middle" font-size="10" fill="#555">Todo en el mismo PC, por la interfaz local. En Linux un usuario sin privilegios no puede abrir el 502, por eso se usa el 5020.</text>
+</svg>
+<figcaption>Figura 1. Piezas de la solución y camino de una petición.</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>Nivel</th><th>Qué pide el guion</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td>Básico</td><td>Cabecera MBAP y cliente; lecturas 01, 02, 03 y 04; escrituras 05 y 06; respuestas de excepción y errores de timeout y conexión</td><td class="ok">Completo</td></tr>
+    <tr><td>Avanzado</td><td>Escrituras múltiples 0F y 10, función combinada 17 y programa <code>modbus_cli.py</code></td><td class="ok">Completo</td></tr>
+    <tr><td>Calidad</td><td>Reutilización mediante clases, documentación y legibilidad</td><td>Ver apartado 2</td></tr>
+  </tbody>
+</table>
+
+<h2>2. Diseño de la biblioteca <code>modbus_tcp.py</code></h2>
+
+<h3>2.1 Jerarquía de clases</h3>
+<p>Cada función Modbus es una clase que solo sabe dos cosas: <b>fabricar su PDU</b> (<code>pdu()</code>) y <b>leer su respuesta</b> (<code>parsear_respuesta()</code>). Las funciones que se parecen comparten una clase intermedia, de modo que las clases finales apenas fijan su código de función. El cliente no conoce ninguna función en concreto: recibe cualquier petición y la ejecuta.</p>
+
+<figure>
+<svg viewBox="0 0 900 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fff" stroke="#45556a"/></marker>
+        <marker id="u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#45556a"/></marker></defs>
+  <rect x="320" y="10" width="220" height="50" rx="8" fill="#e8f1fb" stroke="#2f7dbf"/>
+  <text x="430" y="32" text-anchor="middle" font-size="13" font-weight="700">PeticionModbus</text>
+  <text x="430" y="50" text-anchor="middle" font-size="10.5">pdu() · parsear_respuesta()</text>
+  <rect x="640" y="10" width="240" height="50" rx="8" fill="#fde8e8" stroke="#b33"/>
+  <text x="760" y="32" text-anchor="middle" font-size="13" font-weight="700">ClienteModbusTCP</text>
+  <text x="760" y="50" text-anchor="middle" font-size="10.5">socket · transacción · errores</text>
+  <line x1="638" y1="35" x2="544" y2="35" stroke="#45556a" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#u)"/>
+  <text x="591" y="27" text-anchor="middle" font-size="10">ejecuta</text>
+  <rect x="680" y="90" width="160" height="44" rx="8" fill="#f1ecfb" stroke="#7a52b3"/>
+  <text x="760" y="110" text-anchor="middle" font-size="12" font-weight="700">CabeceraMBAP</text>
+  <text x="760" y="126" text-anchor="middle" font-size="10">7 bytes · &gt;HHHB</text>
+  <line x1="760" y1="62" x2="760" y2="88" stroke="#45556a" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#u)"/>
+  <rect x="140" y="100" width="190" height="44" rx="8" fill="#eaf7f1" stroke="#1b7f5a"/>
+  <text x="235" y="120" text-anchor="middle" font-size="12" font-weight="700">LecturaBase</text>
+  <text x="235" y="136" text-anchor="middle" font-size="10">dirección + cantidad</text>
+  <rect x="380" y="100" width="130" height="44" rx="8" fill="#fff4e0" stroke="#c98a1b"/>
+  <text x="445" y="120" text-anchor="middle" font-size="12" font-weight="700">EscrituraSimple</text>
+  <text x="445" y="136" text-anchor="middle" font-size="10">respuesta = eco</text>
+  <rect x="530" y="100" width="135" height="44" rx="8" fill="#fff4e0" stroke="#c98a1b"/>
+  <text x="597" y="120" text-anchor="middle" font-size="12" font-weight="700">EscrituraMultiple</text>
+  <text x="597" y="136" text-anchor="middle" font-size="10">resp. = dir. + cant.</text>
+  <line x1="235" y1="98" x2="380" y2="62" stroke="#45556a" stroke-width="1.5" marker-end="url(#h)"/>
+  <line x1="445" y1="98" x2="438" y2="62" stroke="#45556a" stroke-width="1.5" marker-end="url(#h)"/>
+  <line x1="597" y1="98" x2="500" y2="62" stroke="#45556a" stroke-width="1.5" marker-end="url(#h)"/>
+  <rect x="20" y="175" width="160" height="44" rx="8" fill="#eaf7f1" stroke="#1b7f5a"/>
+  <text x="100" y="195" text-anchor="middle" font-size="12" font-weight="700">LecturaBits</text>
+  <text x="100" y="211" text-anchor="middle" font-size="10">bits empaquetados · máx. 2000</text>
+  <rect x="200" y="175" width="170" height="44" rx="8" fill="#eaf7f1" stroke="#1b7f5a"/>
+  <text x="285" y="195" text-anchor="middle" font-size="12" font-weight="700">LecturaRegistros</text>
+  <text x="285" y="211" text-anchor="middle" font-size="10">2 bytes por registro · máx. 125</text>
+  <line x1="100" y1="173" x2="200" y2="146" stroke="#45556a" stroke-width="1.5" marker-end="url(#h)"/>
+  <line x1="285" y1="173" x2="260" y2="146" stroke="#45556a" stroke-width="1.5" marker-end="url(#h)"/>
+  <g font-size="10.5" font-family="Consolas, monospace">
+    <rect x="20" y="240" width="160" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="100" y="255" text-anchor="middle">LeerCoils · 01</text>
+    <rect x="20" y="266" width="160" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="100" y="281" text-anchor="middle">LeerEntradasDiscretas · 02</text>
+    <rect x="200" y="240" width="170" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="285" y="255" text-anchor="middle">LeerHoldingRegisters · 03</text>
+    <rect x="200" y="266" width="170" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="285" y="281" text-anchor="middle">LeerInputRegisters · 04</text>
+    <rect x="380" y="180" width="130" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="445" y="195" text-anchor="middle">EscribirCoil · 05</text>
+    <rect x="380" y="206" width="130" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="445" y="221" text-anchor="middle">EscribirRegistro · 06</text>
+    <rect x="530" y="180" width="135" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="597" y="195" text-anchor="middle">EscribirCoils · 0F</text>
+    <rect x="530" y="206" width="135" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="597" y="221" text-anchor="middle">EscribirRegistros · 10</text>
+    <rect x="390" y="266" width="200" height="22" rx="4" fill="#fff" stroke="#bbb"/><text x="490" y="281" text-anchor="middle">LeerEscribirRegistros · 17</text>
+  </g>
+  <line x1="100" y1="221" x2="100" y2="238" stroke="#45556a" stroke-width="1.2" marker-end="url(#h)"/>
+  <line x1="285" y1="221" x2="285" y2="238" stroke="#45556a" stroke-width="1.2" marker-end="url(#h)"/>
+  <line x1="445" y1="146" x2="445" y2="178" stroke="#45556a" stroke-width="1.2" marker-end="url(#h)"/>
+  <line x1="597" y1="146" x2="597" y2="178" stroke="#45556a" stroke-width="1.2" marker-end="url(#h)"/>
+  <line x1="390" y1="277" x2="372" y2="222" stroke="#45556a" stroke-width="1.2" marker-end="url(#h)"/>
+</svg>
+<figcaption>Figura 2. Punta hueca: herencia. Punta llena y línea discontinua: «usa». La 17 hereda de <code>LecturaRegistros</code> porque su respuesta es igual que la de la 03.</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th style="width:24%">Clase</th><th>Responsabilidad</th></tr></thead>
+  <tbody>
+    <tr><td><code>CabeceraMBAP</code></td><td>Empaqueta y desempaqueta los 7 bytes con el formato <code>&gt;HHHB</code> (Transaction ID, Protocol ID, Length, Unit ID). <code>para_pdu()</code> calcula Length = 1 + longitud de la PDU. <code>validar()</code> exige Protocol ID = 0 y Length entre 2 y 254.</td></tr>
+    <tr><td><code>PeticionModbus</code></td><td>Plantilla común: <code>pdu()</code> = código de función + <code>_datos_peticion()</code>. Las hijas solo definen sus datos y su forma de leer la respuesta.</td></tr>
+    <tr><td><code>LecturaBase</code> y sus hijas</td><td>Validan dirección (0–65535) y cantidad (1–2000 bits o 1–125 registros), comprueban que el «número de bytes» de la respuesta es el esperado y decodifican: bits empaquetados con el de menos peso primero, o registros de 2 bytes en big-endian.</td></tr>
+    <tr><td><code>EscrituraSimple</code></td><td>05 y 06. Comprueba que la respuesta es un <b>eco exacto</b> de la petición. La coil ON se envía como <code>FF 00</code>, no como 1. Los negativos se envían en complemento a 2 (−5 → <code>FF FB</code>).</td></tr>
+    <tr><td><code>EscrituraMultiple</code></td><td>0F y 10. Añade el número de bytes N entre la cantidad y los valores, y comprueba que la respuesta repite dirección y cantidad. Límites: 1968 coils y 123 registros.</td></tr>
+    <tr><td><code>LeerEscribirRegistros</code></td><td>17. Petición con lectura (1–125) y escritura (1–121); la respuesta se lee como la de la 03.</td></tr>
+    <tr><td><code>ClienteModbusTCP</code></td><td>Conecta, numera las transacciones (1, 2, 3…), envía con <code>sendall()</code>, recibe exactamente una trama, la valida y traduce cada fallo en una excepción propia. Ofrece un método atajo por función (<code>leer_holding_registers()</code>…) y funciona como gestor de contexto (<code>with</code>).</td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 Recepción de una respuesta</h3>
+<p>TCP entrega un flujo de bytes, no mensajes: una respuesta puede llegar partida en varios <code>recv()</code>. Por eso el cliente:</p>
+<ol>
+  <li>lee <b>exactamente 7 bytes</b> (la cabecera MBAP) y comprueba Protocol ID y Length;</li>
+  <li>lee <b>exactamente Length − 1 bytes</b> más (la PDU);</li>
+  <li>hace todo esto con un único plazo, medido con <code>time.monotonic()</code>, igual al timeout del cliente;</li>
+  <li>comprueba que el Transaction ID y el Unit ID son los enviados;</li>
+  <li>separa la respuesta normal (mismo código de función), la excepción (código + 0x80, PDU de 2 bytes) y cualquier otra cosa (error de protocolo).</li>
+</ol>
+<p>Además se desactiva el algoritmo de Nagle (<code>TCP_NODELAY</code>) para que cada petición, que es pequeña, salga sin esperar.</p>
+
+<h3>2.3 Errores</h3>
+<table>
+  <thead><tr><th>Excepción</th><th>Cuándo se lanza</th><th>¿Se cierra la conexión?</th></tr></thead>
+  <tbody>
+    <tr><td><code>ErrorArgumento</code></td><td>Un valor fuera de rango al crear la petición. Se detecta antes de enviar nada.</td><td>No se llega a enviar</td></tr>
+    <tr><td><code>ExcepcionModbus</code></td><td>El servidor responde con función + 0x80. Guarda el código y su nombre (tabla del guion).</td><td><b>No</b>: la red y la cabecera funcionan, y el cliente sigue sirviendo</td></tr>
+    <tr><td><code>ErrorTimeout</code></td><td>No llega la respuesta completa dentro del plazo.</td><td>Sí: podría llegar tarde y desordenar el flujo</td></tr>
+    <tr><td><code>ErrorConexion</code></td><td>No se puede conectar, o el servidor cierra la conexión.</td><td>Sí</td></tr>
+    <tr><td><code>ErrorProtocolo</code></td><td>Cabecera imposible, Transaction ID o Unit ID distintos, número de bytes incoherente, eco distinto o código de función inesperado.</td><td>Sí</td></tr>
+  </tbody>
+</table>
+<p>Todas derivan de <code>ErrorModbus</code>, así que un programa puede capturarlas juntas o una a una. Tras cerrar por un error, el cliente vuelve a conectar solo en la siguiente petición.</p>
+
+<h3>2.4 Documentación y legibilidad</h3>
+<ul>
+  <li>Cada módulo, clase y método tiene su <i>docstring</i>, en español, que explica qué hace y por qué. La del módulo incluye el árbol de clases y un ejemplo de uso.</li>
+  <li>Los nombres de clases y atajos son los que propone el guion (<code>LeerHoldingRegisters</code>, <code>leer_holding_registers</code>, <code>ExcepcionModbus</code>…).</li>
+  <li>Los límites (125, 2000, 123, 1968, 121) y los formatos de <code>struct</code> son constantes con nombre, sin números sueltos en el código.</li>
+  <li>La biblioteca no imprime nada salvo la traza opcional (<code>traza=True</code>), que va a la salida de error.</li>
+</ul>
+
+<h2>3. Programa <code>modbus_cli.py</code></h2>
+<pre><code>python3 modbus_cli.py [--ip IP] [--puerto P] [--unidad U] [--timeout S] [--traza] ORDEN ARGUMENTOS</code></pre>
+<ul>
+  <li><b>Una orden por función:</b> un diccionario relaciona cada orden con sus argumentos y con la clase de la biblioteca que la ejecuta. Añadir una orden es añadir una línea.</li>
+  <li><b>Valida antes de conectar.</b> Un argumento fuera de rango no genera tráfico de red: sale <code>ARGUMENTO INVALIDO</code> con código 2. Los errores de <code>argparse</code> (orden desconocida, faltan argumentos) se reconducen al mismo formato.</li>
+  <li><b>Formatos de entrada:</b> números en decimal, hexadecimal (<code>0x…</code>) o negativos. Las coils admiten <code>0/1</code>, <code>on/off</code> y <code>true/false</code>. Las listas pueden ir separadas por espacios o por comas.</li>
+  <li><b>Salida estándar limpia:</b> la traza TX/RX va a la salida de error, para que la salida estándar mantenga siempre el formato exacto que comprueba el corrector.</li>
+</ul>
+<table>
+  <thead><tr><th>Caso</th><th>Salida</th><th>Código</th><th>Qué lo produce en el código</th></tr></thead>
+  <tbody>
+    <tr><td>Lectura de bits</td><td><code>direccion valor</code></td><td>0</td><td>resultado de <code>LecturaBits</code></td></tr>
+    <tr><td>Lectura de registros</td><td><code>direccion sin_signo con_signo 0xHHHH</code></td><td>0</td><td>resultado de <code>LecturaRegistros</code> (03, 04 y 17)</td></tr>
+    <tr><td>Escritura correcta</td><td><code>OK</code></td><td>0</td><td>05, 06, 0F y 10</td></tr>
+    <tr><td>Argumento fuera de rango</td><td><code>ARGUMENTO INVALIDO: &lt;motivo&gt;</code></td><td>2</td><td><code>ErrorArgumento</code> o error de <code>argparse</code></td></tr>
+    <tr><td>Excepción Modbus</td><td><code>EXCEPCION 0xCC NOMBRE</code></td><td>3</td><td><code>ExcepcionModbus</code></td></tr>
+    <tr><td>Timeout</td><td><code>TIMEOUT</code></td><td>4</td><td><code>ErrorTimeout</code></td></tr>
+    <tr><td>Error de conexión</td><td><code>ERROR DE CONEXION: &lt;motivo&gt;</code></td><td>5</td><td><code>ErrorConexion</code></td></tr>
+    <tr><td>Error de protocolo</td><td><code>ERROR DE PROTOCOLO: &lt;motivo&gt;</code></td><td>6</td><td><code>ErrorProtocolo</code></td></tr>
+  </tbody>
+</table>
+
+<h2>4. Pruebas contra el simulador</h2>
+<p><b>Montaje.</b> El simulador del laboratorio (<code>simulador_modbus</code>, ejecutable de Linux) se ejecutó en Ubuntu sobre WSL2 con <code>--puerto-modbus 5020</code>, y el cliente con Python 3.14.4 en el mismo Ubuntu, por <code>127.0.0.1</code>. La memoria arranca a cero, así que antes de las pruebas se cargaron desde la interfaz web del simulador los valores que suponen los ejemplos del guion:</p>
+<ul>
+  <li>coils 20–29 = 1,0,1,1,0,0,1,0,1,1;</li>
+  <li>entradas discretas 0–4 = 1,1,0,0,1;</li>
+  <li>holding registers 107–109 = 555, 0, 100, y 3–8 = 0x00FE, 0x0ACD, 1, 3, 0x000D, 0x00FF;</li>
+  <li>input register 8 = 10.</li>
+</ul>
+
+<h3>4.1 Las tramas del guion, byte a byte</h3>
+<p><code>pruebas/autoprueba.py</code> compara, sin red, la trama que fabrica la biblioteca para cada ejemplo del guion: <b>13 de 13 OK</b>. Después, <code>pruebas/secuencia_guion.py</code> ejecuta los 10 ejemplos contra el simulador en <b>una sola conexión</b>. Como el cliente numera las transacciones 1, 2, 3…, los Transaction ID coinciden con los del guion; la transacción 9, que el guion no usa, sirve para releer los registros que acaba de escribir la 10.</p>
+<table>
+  <thead><tr><th style="width:5%">TID</th><th style="width:15%">Función</th><th style="width:31%">TX enviada (= guion)</th><th style="width:29%">RX recibida (= guion)</th><th>Resultado</th><th style="width:5%"></th></tr></thead>
+  <tbody>
+    <tr><td>01</td><td>01 coils 20, 10</td><td class="hex">00 01 00 00 00 06 01 01 00 14 00 0A</td><td class="hex">00 01 00 00 00 05 01 01 02 4D 03</td><td>1,0,1,1,0,0,1,0,1,1</td><td class="ok">OK</td></tr>
+    <tr><td>02</td><td>02 entradas 0, 5</td><td class="hex">00 02 00 00 00 06 01 02 00 00 00 05</td><td class="hex">00 02 00 00 00 04 01 02 01 13</td><td>1,1,0,0,1</td><td class="ok">OK</td></tr>
+    <tr><td>03</td><td>03 holding 107, 3</td><td class="hex">00 03 00 00 00 06 01 03 00 6B 00 03</td><td class="hex">00 03 00 00 00 09 01 03 06 02 2B 00 00 00 64</td><td>555, 0, 100</td><td class="ok">OK</td></tr>
+    <tr><td>04</td><td>04 input 8, 1</td><td class="hex">00 04 00 00 00 06 01 04 00 08 00 01</td><td class="hex">00 04 00 00 00 05 01 04 02 00 0A</td><td>10</td><td class="ok">OK</td></tr>
+    <tr><td>05</td><td>05 coil 172 ON</td><td class="hex">00 05 00 00 00 06 01 05 00 AC FF 00</td><td class="hex">00 05 00 00 00 06 01 05 00 AC FF 00</td><td>eco</td><td class="ok">OK</td></tr>
+    <tr><td>06</td><td>06 registro 1 = 3</td><td class="hex">00 06 00 00 00 06 01 06 00 01 00 03</td><td class="hex">00 06 00 00 00 06 01 06 00 01 00 03</td><td>eco</td><td class="ok">OK</td></tr>
+    <tr><td>07</td><td>0F 10 coils desde 19</td><td class="hex">00 07 00 00 00 09 01 0F 00 13 00 0A 02 CD 01</td><td class="hex">00 07 00 00 00 06 01 0F 00 13 00 0A</td><td>19, 10</td><td class="ok">OK</td></tr>
+    <tr><td>08</td><td>10 registros 1–2</td><td class="hex">00 08 00 00 00 0B 01 10 00 01 00 02 04 00 0A 01 02</td><td class="hex">00 08 00 00 00 06 01 10 00 01 00 02</td><td>1, 2</td><td class="ok">OK</td></tr>
+    <tr><td>0A</td><td>17 lee 3+6, escribe 14+3</td><td class="hex">00 0A 00 00 00 11 01 17 00 03 00 06 00 0E 00 03 06 00 FF 00 FF 00 FF</td><td class="hex">00 0A 00 00 00 0F 01 17 0C 00 FE 0A CD 00 01 00 03 00 0D 00 FF</td><td>254, 2765, 1, 3, 13, 255</td><td class="ok">OK</td></tr>
+    <tr><td>0B</td><td>03 registro 10000</td><td class="hex">00 0B 00 00 00 06 01 03 27 10 00 01</td><td class="hex">00 0B 00 00 00 03 01 83 02</td><td>ExcepcionModbus 0x02</td><td class="ok">OK</td></tr>
+  </tbody>
+</table>
+<p><b>Resultado: 10 de 10 ejemplos idénticos byte a byte</b>. Después de la excepción, el cliente sigue conectado: <code>ClienteModbusTCP(127.0.0.1:5020, unidad=1, conectado)</code>.</p>
+
+<figure>
+  <img src="../evidencias/03_analizador_fc17_correcta.jpg" alt="Analizador de tramas del simulador con la petición de la función 17">
+  <figcaption>Figura 3. Analizador de tramas del simulador durante la secuencia. La petición de la función 17 aparece como «Trama correcta» y cada campo coincide con la tabla del guion.</figcaption>
+</figure>
+<figure>
+  <img src="../evidencias/04_analizador_excepcion.jpg" alt="Analizador de tramas del simulador con la excepción 0x02">
+  <figcaption>Figura 4. La única trama que el analizador marca es la del registro 10000, provocada a propósito. El simulador explica que el mapa acaba en 9999 y responde con la excepción 0x02 (ILLEGAL DATA ADDRESS).</figcaption>
+</figure>
+
+<h3>4.2 Todos los códigos de salida de <code>modbus_cli.py</code></h3>
+<p>Cada caso se provocó como indica el guion. La excepción se obtuvo leyendo desde la dirección 9999 y deshabilitando una función en <i>Comportamiento</i>. El timeout, atendiendo solo al Unit ID 1 con la política <i>Descartar</i> y pidiendo con otro Unit ID. El error de conexión, conectando a un puerto sin servidor.</p>
+<table>
+  <thead><tr><th>Orden (todas con <code>--puerto 5020</code> salvo indicación)</th><th>Salida</th><th>Código</th></tr></thead>
+  <tbody>
+    <tr><td><code>leer-coils 20 10</code></td><td><code>20 1</code> … <code>29 1</code> (10 líneas)</td><td>0</td></tr>
+    <tr><td><code>leer-holding 107 3</code></td><td><code>107 555 555 0x022B</code> · <code>108 0 0 0x0000</code> · <code>109 100 100 0x0064</code></td><td>0</td></tr>
+    <tr><td><code>escribir-registro 1 -5</code>, después <code>leer-holding 1 1</code></td><td><code>OK</code>, después <code>1 65531 -5 0xFFFB</code></td><td>0</td></tr>
+    <tr><td><code>escribir-coils 19 1,0,1,1,0,0,1,1,1,0</code> · <code>escribir-registros 1 0x000A 0x0102</code></td><td><code>OK</code> · <code>OK</code></td><td>0</td></tr>
+    <tr><td><code>leer-escribir 3 6 14 0xFF 0xFF 0xFF</code></td><td><code>3 254 254 0x00FE</code> … <code>8 255 255 0x00FF</code></td><td>0</td></tr>
+    <tr><td><code>leer-holding 0 126</code></td><td><code>ARGUMENTO INVALIDO: cantidad fuera de rango: 126 (permitido 1..125)</code></td><td>2</td></tr>
+    <tr><td><code>escribir-coil 172 2</code></td><td><code>ARGUMENTO INVALIDO: valor de coil '2' invalido (usar 0/1, on/off)</code></td><td>2</td></tr>
+    <tr><td><code>leer-holding 9999 2</code></td><td><code>EXCEPCION 0x02 ILLEGAL DATA ADDRESS</code></td><td>3</td></tr>
+    <tr><td><code>escribir-registro 1 3</code> con la función 06 deshabilitada</td><td><code>EXCEPCION 0x01 ILLEGAL FUNCTION</code></td><td>3</td></tr>
+    <tr><td><code>--unidad 2 --timeout 1 leer-holding 0 1</code> con <i>Descartar</i></td><td><code>TIMEOUT</code> (la traza muestra la TX y ninguna RX)</td><td>4</td></tr>
+    <tr><td><code>--puerto 5021 leer-holding 0 1</code></td><td><code>ERROR DE CONEXION: tiempo agotado al conectar con 127.0.0.1:5021</code></td><td>5</td></tr>
+    <tr><td><code>--puerto 5030 leer-holding 0 1</code> contra un servidor de prueba que contesta con otro Transaction ID</td><td><code>ERROR DE PROTOCOLO: Transaction ID 2 en la respuesta (se envio 1)</code></td><td>6</td></tr>
+  </tbody>
+</table>
+<div class="nota">
+  <p><b>Sobre los dos últimos casos.</b> En WSL, conectar a un puerto local sin servidor no devuelve un rechazo inmediato, sino que agota el tiempo de conexión. La biblioteca lo clasifica igualmente como <b>error de conexión</b> (código 5) y no como <i>timeout</i>, porque el fallo ocurre al conectar y no al esperar una respuesta. En Windows, el mismo caso da <code>ERROR DE CONEXION: no se puede conectar con 127.0.0.1:5021</code> seguido del motivo del sistema (el equipo de destino denegó la conexión), también con código 5.</p>
+  <p>El simulador siempre responde con cabeceras correctas, así que no puede provocar un error de protocolo. Para comprobar el código 6 se usó un servidor de prueba de pocas líneas que responde con el Transaction ID cambiado. Su salida está en <code>informe/evidencias/08_error_protocolo.txt</code>.</p>
+</div>
+
+<h3>4.3 Demostración desde la consola de Python</h3>
+<p>Es la demostración que pide el cierre del guion: una lectura, una escritura y una excepción con la biblioteca propia. Esta es la transcripción real de la consola interactiva, contra el simulador:</p>
+<pre><code>&gt;&gt;&gt; from modbus_tcp import *
+&gt;&gt;&gt; AUTOR
+'Jean Michael Pelayo Garcia'
+&gt;&gt;&gt; c = ClienteModbusTCP("127.0.0.1", 5020, traza=True)
+&gt;&gt;&gt; c.conectar()
+ClienteModbusTCP(127.0.0.1:5020, unidad=1, conectado)
+&gt;&gt;&gt; c.leer_holding_registers(107, 3)
+TX: 00 01 00 00 00 06 01 03 00 6B 00 03
+RX: 00 01 00 00 00 09 01 03 06 02 2B 00 00 00 64
+[555, 0, 100]
+&gt;&gt;&gt; c.escribir_registro(1, -5)
+TX: 00 02 00 00 00 06 01 06 00 01 FF FB
+RX: 00 02 00 00 00 06 01 06 00 01 FF FB
+(1, 65531)
+&gt;&gt;&gt; c.leer_holding_registers(9999, 2)
+TX: 00 04 00 00 00 06 01 03 27 0F 00 02
+RX: 00 04 00 00 00 03 01 83 02
+Traceback (most recent call last):
+  ...
+modbus_tcp.ExcepcionModbus: EXCEPCION 0x02 ILLEGAL DATA ADDRESS (funcion 0x03)
+&gt;&gt;&gt; c
+ClienteModbusTCP(127.0.0.1:5020, unidad=1, conectado)
+&gt;&gt;&gt; c.leer_input_registers(8, 1)
+TX: 00 05 00 00 00 06 01 04 00 08 00 01
+RX: 00 05 00 00 00 05 01 04 02 00 0A
+[10]
+&gt;&gt;&gt; c.cerrar()</code></pre>
+<p>Después de la excepción, la conexión sigue abierta y la petición siguiente funciona: el guion pide que «el cliente debe seguir funcionando».</p>
+
+<h3>4.4 Evidencias en el repositorio</h3>
+<table>
+  <thead><tr><th>Fichero en <code>informe/evidencias/</code></th><th>Contenido</th></tr></thead>
+  <tbody>
+    <tr><td><code>00_bibliotecas_y_ficheros.txt</code></td><td>Los <code>import</code> de los dos ficheros (solo biblioteca estándar), compilación, número de líneas y huella SHA-256 de los ficheros probados</td></tr>
+    <tr><td><code>01_autoprueba.txt</code></td><td>Tramas comparadas sin red: 13 OK</td></tr>
+    <tr><td><code>02_secuencia_guion_simulador.txt</code></td><td>Los 10 ejemplos del guion contra el simulador, con TX, RX y resultado</td></tr>
+    <tr><td><code>03_…jpg</code>, <code>04_…jpg</code></td><td>Capturas del analizador de tramas (figuras 3 y 4)</td></tr>
+    <tr><td><code>05_modbus_cli_casos.txt</code></td><td>Todas las órdenes del apartado 4.2 con su salida y su código de salida</td></tr>
+    <tr><td><code>06_demo_consola_python.txt</code></td><td>Sesión de la consola de Python del apartado 4.3, completa</td></tr>
+    <tr><td><code>07_analizador_tramas.csv</code></td><td>Registro exportado del analizador del simulador: cada trama recibida y enviada</td></tr>
+    <tr><td><code>08_error_protocolo.txt</code></td><td>Prueba del código 6 con el servidor de prueba</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Cumplimiento del guion</h2>
+<table>
+  <thead><tr><th>Requisito</th><th>Dónde está</th><th>Comprobado en</th></tr></thead>
+  <tbody>
+    <tr><td>Individual, sin código de partida y sin bibliotecas Modbus</td><td>Solo <code>socket</code>, <code>struct</code>, <code>time</code>, <code>sys</code> (biblioteca) y <code>argparse</code>, <code>os</code>, <code>sys</code> (programa)</td><td><code>00_bibliotecas_y_ficheros.txt</code></td></tr>
+    <tr><td>Carpeta <code>practica1</code> con <code>modbus_tcp.py</code> (con <code>AUTOR</code>) y <code>modbus_cli.py</code></td><td>Repositorio y fichero de la plataforma</td><td>Consola: <code>AUTOR</code> → <code>'Jean Michael Pelayo Garcia'</code></td></tr>
+    <tr><td>Cabecera MBAP y cliente (<code>conectar</code>, <code>cerrar</code>, <code>ejecutar</code>)</td><td><code>CabeceraMBAP</code>, <code>ClienteModbusTCP</code></td><td>4.1</td></tr>
+    <tr><td>Lecturas 01, 02, 03 y 04 con sus clases y atajos</td><td><code>LeerCoils</code>, <code>LeerEntradasDiscretas</code>, <code>LeerHoldingRegisters</code>, <code>LeerInputRegisters</code> y sus atajos</td><td>4.1 y 4.2</td></tr>
+    <tr><td>Escrituras 05 y 06 (ON no es 1; negativos en complemento a 2; comprobar el eco)</td><td><code>EscribirCoil</code>, <code>EscribirRegistro</code></td><td>4.1, 4.2 y 4.3 (−5 → <code>FF FB</code>)</td></tr>
+    <tr><td>Errores: <code>ExcepcionModbus</code>, <code>ErrorTimeout</code>, <code>ErrorConexion</code>; el cliente sigue funcionando</td><td>Apartado 2.3</td><td>4.2 y 4.3</td></tr>
+    <tr><td>Avanzado: 10, 0F y 17 (el servidor escribe antes de leer)</td><td><code>EscribirRegistros</code>, <code>EscribirCoils</code>, <code>LeerEscribirRegistros</code></td><td>4.1: la 17 devuelve los registros 3–8 del guion</td></tr>
+    <tr><td><code>modbus_cli.py</code> con sus opciones, órdenes, salida y códigos exactos</td><td>Apartado 3</td><td>4.2: códigos 0, 2, 3, 4, 5 y 6</td></tr>
+    <tr><td>Calidad: reutilización mediante clases, documentación y legibilidad</td><td>Apartados 2.1 y 2.4</td><td>Revisión del código</td></tr>
+    <tr><td>Demostración desde la consola de Python</td><td>—</td><td>4.3</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Herramientas utilizadas</h2>
+<ul>
+  <li>Python 3.14 en Ubuntu (WSL2) para las pruebas y Python 3.13 en Windows 11 para el desarrollo; módulos <code>socket</code>, <code>struct</code>, <code>time</code> y <code>argparse</code>.</li>
+  <li>Simulador Modbus TCP del laboratorio (servidor, memoria y analizador de tramas), Git y GitHub.</li>
+  <li>Se usó el asistente de IA Claude (Anthropic) como apoyo en el desarrollo, en las pruebas y en la redacción de la documentación.</li>
+</ul>
+
+</body>
+</html>
